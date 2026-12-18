@@ -1,0 +1,11 @@
+{
+  "name": "ds-app",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check ds-app.js && node --check server.js"
+  },
+  "dependencies": {
+    "firebase": "^13.4.0"
+  }
+}

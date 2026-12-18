@@ -1,0 +1,17 @@
+{
+  "name": "DS App",
+  "short_name": "DS",
+  "description": "Execute tarefas a partir de comandos de texto ou áudio.",
+  "start_url": "/principal.html",
+  "display": "standalone",
+  "background_color": "#F5EAD8",
+  "theme_color": "#B9997C",
+  "icons": [
+    {
+      "src": "/img/logo.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

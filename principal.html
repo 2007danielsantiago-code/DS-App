@@ -2,66 +2,111 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5ead8">
-    <title>DS - Página principal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#F5EAD8">
+    <meta name="description" content="DS App - pesquisas diárias sobre sua área profissional.">
+    <title>DS — Pesquisa</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <script src="ds-app.js" defer></script>
     <script type="module" src="firebase-auth.js"></script>
   </head>
-  <body>
-    <main class="main-screen">
-      <div class="main-background-top"></div>
-      <div class="main-background-band band-one"></div>
-      <div class="main-background-band band-two"></div>
-      <div class="main-background-band band-three"></div>
-      <div class="main-background-band band-four"></div>
-      <div class="main-background-band band-five"></div>
-
-      <header class="main-header">
-        <img class="main-logo" src="img/logo.png" alt="Logo do DS">
-        <div class="plan-badge" id="plan-selector" role="group" aria-label="Escolher plano">
-          <button class="plan-option" type="button" data-plan="free" aria-pressed="false">Free</button>
-          <button class="plan-option" type="button" data-plan="plus" aria-pressed="false">Plus</button>
+  <body class="ds-app-body">
+    <main class="ds-app-shell" id="ds-portal" data-requires-auth hidden>
+      <header class="ds-app-header">
+        <div class="ds-header-brand">
+          <a class="ds-app-logo" href="principal.html" aria-label="DS App, início">
+            <img src="img/logo.png" alt="">
+          </a>
+          <button class="ds-plan-pill" id="ds-plan-button" type="button">Free</button>
         </div>
-        <div class="account-actions" id="account-menu" hidden>
-          <button class="logout-action" type="button" aria-label="Sair da conta">
-            <img src="img/sair.png" alt="">
-          </button>
-          <button class="delete-account-action" type="button" aria-label="Excluir conta">
-            <img src="img/excluirconta.png" alt="">
-          </button>
-        </div>
-        <button class="settings-action" type="button" aria-label="Configurações" aria-controls="account-menu" aria-expanded="false">
-          <img src="img/engrenagem.png" alt="">
-        </button>
-        <button class="notifications-action" type="button" aria-label="Notificações">
+        <button class="ds-notification-button" id="ds-notification-button" type="button" aria-label="Notificações de exemplo">
           <img src="img/sino.png" alt="">
+          <span class="ds-notification-badge" id="ds-notification-count" aria-hidden="true">7</span>
         </button>
-      </header>
-      <p class="account-status" role="status" aria-live="polite"></p>
 
-      <section class="main-card" aria-label="Página inicial">
-        <h1 id="home-greeting">Olá Daniel</h1>
-        <img class="main-book" src="img/livro.png" alt="">
-        <img class="main-decoration" src="img/main-polygon.svg" alt="">
+        <div class="ds-account-menu" id="ds-account-menu" hidden>
+          <span id="ds-account-name">Minha conta</span>
+          <button class="logout-action" type="button">Sair da conta</button>
+        </div>
+      </header>
+
+      <section class="ds-command-page" aria-labelledby="ds-greeting">
+        <h1 id="ds-greeting">Olá.</h1>
+        <p class="ds-date-pill" id="ds-date"></p>
+
+        <section class="ds-command-card" aria-label="Nova pesquisa">
+          <form id="ds-command-form" novalidate>
+            <label class="visually-hidden" for="ds-command-input">Digite um tema de pesquisa</label>
+            <textarea
+              id="ds-command-input"
+              name="command"
+              rows="3"
+              maxlength="300"
+              placeholder="Quais oportunidades para hoje?"
+              aria-describedby="ds-command-help"
+            ></textarea>
+
+            <div class="ds-command-card-footer">
+              <button class="ds-mic-button" id="ds-mic-button" type="button" aria-label="Pesquisar por áudio">
+                <img src="img/Microfone.png" alt="">
+              </button>
+              <span class="ds-command-count"><strong id="ds-character-count">0</strong>/300</span>
+              <button class="ds-send-button" id="ds-send-button" type="submit" aria-label="Gerar resumo">
+                <img src="img/aviao.png" alt="">
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="ds-recording-status" id="ds-recording-status" role="status" aria-live="polite" hidden>
+          <span class="ds-recording-dot"></span>
+          <span id="ds-recording-label">Gravando 0:00</span>
+          <button type="button" id="ds-stop-recording">Parar</button>
+        </section>
+
+        <section class="ds-result-card" id="ds-result-card" aria-live="polite" hidden>
+          <p class="ds-eyebrow">COMANDO RECEBIDO</p>
+          <p id="ds-result-message"></p>
+        </section>
+
+        <p class="ds-command-help visually-hidden" id="ds-command-help">Pesquisa por texto até 300 caracteres ou áudio até 30 segundos.</p>
+
+        <section class="ds-home-extras" aria-label="Perfil profissional e briefing diário">
+          <div class="ds-connections">
+            <h2>Perfil</h2>
+            <article class="ds-profile-card">
+              <img class="ds-profile-icon" id="ds-profile-icon" src="img/fogo.png" alt="" aria-hidden="true">
+              <div>
+                <h3 id="ds-profile-name">Pegando<br>Fogo</h3>
+                <p id="ds-profile-description">Grande Oportunidade<br>para pequenas empresas<br>posicionarem sua marca</p>
+              </div>
+            </article>
+          </div>
+          <div class="ds-briefing">
+            <h2>Daily</h2>
+            <article class="ds-briefing-card" id="ds-briefing-card">
+              <p id="ds-briefing-summary">Hoje o Mercado da moda amanheceu fervoroso, indústrias textis geram expectativas para 2027, destaque para Egrey triplicando sua operação em São Paulo além das movimentações badaladas na avenida...</p>
+            </article>
+          </div>
+        </section>
+
+        <p class="ds-usage" id="ds-usage" hidden>Free · 0/5 pesquisas hoje</p>
       </section>
 
-      <nav class="bottom-navigation" aria-label="Navegação principal">
-        <div class="navigation-bar"></div>
-        <a class="home-navigation" href="index.html" aria-label="Início">
-          <img src="img/casa.png" alt="">
-        </a>
-        <span class="selected-navigation" aria-current="page">
-          <img src="img/nav-search-ring.svg" alt="">
-        </span>
-        <button class="search-navigation" type="button" aria-label="Buscar">
-          <img src="img/lupa.png" alt="">
+      <nav class="ds-bottom-nav" aria-label="Navegação principal">
+        <button class="is-active" type="button" aria-label="Início" aria-current="page">
+          <img src="img/icone home.png" alt="">
+          <span class="visually-hidden">Início</span>
         </button>
-        <button class="profile-navigation" type="button" aria-label="Perfil">
-          <img id="home-profile-picture" src="img/perfil.png" alt="">
+        <button type="button" id="ds-profile-button" aria-label="Abrir menu da conta" aria-expanded="false">
+          <img id="ds-profile-picture" src="img/perfil.png" alt="">
+          <span class="visually-hidden">Perfil</span>
         </button>
       </nav>
+
+      <p class="account-status app-status" role="status" aria-live="polite"></p>
     </main>
   </body>
 </html>

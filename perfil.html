@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f5ead8">
+    <title>DS - Perfil</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <script type="module" src="firebase-auth.js"></script>
+  </head>
+  <body class="ds-profile-body">
+    <main class="ds-profile-shell" data-requires-auth hidden>
+      <header class="ds-profile-header">
+        <a class="ds-profile-logo" href="principal.html" aria-label="Voltar ao início">
+          <img src="img/figma-home/logo.png" alt="">
+        </a>
+        <button class="ds-profile-invite" type="button" id="ds-profile-invite">
+          <img src="img/convite.png" alt="" aria-hidden="true">
+          Convidar
+        </button>
+      </header>
+
+      <section class="ds-profile-card-main" aria-label="Dados principais">
+        <div>
+          <h1 id="ds-profile-fullname">Usuário</h1>
+          <p><strong id="ds-profile-age">25</strong> anos</p>
+        </div>
+        <img class="ds-profile-edit" src="img/editarTexto.png" alt="" aria-hidden="true">
+        <img class="ds-profile-area-icon" src="img/modelo.png" alt="" id="ds-profile-area-icon">
+        <p class="ds-profile-area" id="ds-profile-area">Tecnologia</p>
+      </section>
+
+      <section class="ds-profile-details">
+        <div class="ds-profile-column">
+          <h2>Plano</h2>
+          <div class="ds-profile-plan">
+            <strong id="ds-profile-plan-name">Free</strong>
+            <img src="img/logo.png" alt="" aria-hidden="true">
+          </div>
+
+          <h2>Dados</h2>
+          <button class="ds-profile-row ds-profile-password" type="button" id="ds-profile-password">
+            <img src="img/sair.png" alt="" aria-hidden="true">
+            <span>Sair</span>
+          </button>
+          <button class="ds-profile-row ds-profile-delete logout-action" type="button">
+            <img src="img/excluirconta.png" alt="" aria-hidden="true">
+            <span>Excluir Conta</span>
+          </button>
+        </div>
+
+        <div class="ds-profile-column">
+          <h2>Conta</h2>
+          <button class="ds-profile-account-button" type="button" id="ds-profile-add-account">
+            <img src="img/AddConta.png" alt="" aria-hidden="true">
+            <span>Adicionar conta</span>
+          </button>
+          <label class="ds-profile-field">
+            Senha
+            <span>
+              <input type="password" value="********" readonly>
+              <button type="button" class="ds-profile-eye" aria-label="Mostrar senha">
+                <img src="img/eye-login.svg" alt="">
+              </button>
+            </span>
+          </label>
+          <label class="ds-profile-field">
+            E-mail
+            <span>
+              <input type="email" id="ds-profile-email" value="" placeholder="seu@email.com" readonly>
+              <button type="button" class="ds-profile-mail" aria-label="Alterar e-mail">
+                <img src="img/lapis.png" alt="">
+              </button>
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <p class="account-status app-status" role="status" aria-live="polite"></p>
+    </main>
+  </body>
+</html>

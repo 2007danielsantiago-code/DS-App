@@ -5,17 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5ead8">
     <title>DS - Seu nome</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
   </head>
   <body>
-    <main class="flow-screen nickname-screen">
+    <main class="flow-screen nickname-screen ds-onboarding">
       <img class="flow-logo" src="img/logo.png" alt="Logo do DS">
-      <h1 class="flow-title nickname-title">Como quer<br>ser chamado(a) ?</h1>
+      <p class="ds-flow-step">ETAPA 3 DE 3</p>
+      <h1 class="flow-title nickname-title">Como quer<br>ser chamado(a)?</h1>
 
       <form class="nickname-form" id="nickname-form">
         <label for="nickname">Nome / Apelido</label>
-        <input id="nickname" name="nickname" type="text" placeholder="Seu nome" autocomplete="nickname" required>
+        <div class="nickname-input-wrap">
+          <input id="nickname" name="nickname" type="text" placeholder="Seu nome" autocomplete="nickname" maxlength="20" required>
+          <span id="nickname-count">0/20</span>
+        </div>
         <button class="flow-primary" type="submit">Próximo</button>
       </form>
     </main>

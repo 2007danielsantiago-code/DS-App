@@ -2,31 +2,30 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#f5ead8">
-    <title>DS - Redefinir senha</title>
+    <meta name="description" content="Solicite um link seguro para redefinir sua senha do DS App.">
+    <title>DS App — Recuperar senha</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-    <script type="module" src="firebase-auth.js"></script>
+    <script src="firebase-auth.js" type="module"></script>
   </head>
-  <body>
-    <main class="auth-screen reset-screen">
-      <header class="auth-identity">
-        <div class="auth-logo-frame">
-          <img class="auth-logo" src="img/logo.png" alt="Logo do DS">
-        </div>
-        <h1 class="auth-title">Redefinir senha</h1>
+  <body class="ds-auth-body">
+    <main class="ds-auth-page ds-reset-page">
+      <header class="ds-auth-heading">
+        <img class="ds-auth-logo" src="img/logo.png" alt="">
+        <h1>Redefinir senha</h1>
       </header>
 
-      <form class="auth-form reset-fields" id="reset-form">
+      <form class="ds-auth-form" id="reset-form">
         <div class="auth-field">
           <label for="reset-email">E-mail</label>
           <input id="reset-email" name="email" type="email" placeholder="seuemail@exemplo.com" autocomplete="email" required>
         </div>
+        <button class="ds-auth-primary" type="submit" form="reset-form">Enviar link</button>
       </form>
 
-      <button class="auth-primary reset-submit" type="submit" form="reset-form">Enviar link</button>
-      <p class="form-status" role="status" aria-live="polite"></p>
+      <p class="form-status ds-auth-status" role="status" aria-live="polite"></p>
     </main>
   </body>
 </html>

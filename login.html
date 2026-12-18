@@ -2,26 +2,26 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#f5ead8">
-    <title>DS - Login</title>
+    <meta name="description" content="Entre no DS App para executar suas tarefas por comando.">
+    <title>DS App — Entrar</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
     <script type="module" src="firebase-auth.js"></script>
   </head>
-  <body>
-    <main class="auth-screen login-screen">
-      <header class="auth-identity">
-        <div class="auth-logo-frame">
-          <img class="auth-logo" src="img/logo.png" alt="Logo do DS">
-        </div>
-        <h1 class="auth-title">Login</h1>
+  <body class="ds-auth-body">
+    <main class="ds-auth-page ds-login-page">
+      <header class="ds-auth-heading">
+        <img class="ds-auth-logo" src="img/logo.png" alt="">
+        <h1>Login</h1>
       </header>
 
-      <form class="auth-form login-fields" id="login-form">
+      <form class="ds-auth-form" id="login-form">
         <div class="auth-field">
           <label for="login-email">E-mail</label>
-          <input id="login-email" name="email" type="email" placeholder="seuemail@exemplo.com" autocomplete="email" required>
+          <input id="login-email" name="email" type="email" placeholder="seuemail@exemplo.com" autocomplete="username" required>
         </div>
         <div class="auth-field">
           <label for="login-password">Senha</label>
@@ -32,27 +32,17 @@
             </button>
           </div>
         </div>
+        <a class="ds-forgot-link" href="redefinir-senha.html">Esqueceu sua senha?</a>
+        <button class="ds-auth-primary" type="submit" form="login-form">Entrar</button>
+        <div class="ds-auth-divider" aria-hidden="true"><span></span><small>ou</small><span></span></div>
+        <button class="google-button ds-google-button" type="button">
+          <img src="img/google logo.png" alt="">
+          <span>Continuar com Google</span>
+        </button>
       </form>
 
-      <a class="forgot-password" href="redefinir-senha.html">Esqueceu sua senha?</a>
-      <button class="auth-primary login-submit" type="submit" form="login-form">Entrar</button>
-
-      <div class="auth-divider">
-        <span></span>
-        <span class="divider-label">ou</span>
-        <span></span>
-      </div>
-
-      <button class="google-button login-google" type="button">
-        <img src="img/google logo.png" alt="">
-        <span>Continuar com Google</span>
-      </button>
-
-      <p class="auth-footer login-footer">
-        Ainda não tem uma conta?
-        <a href="cadastro.html">Criar conta</a>
-      </p>
-      <p class="form-status" role="status" aria-live="polite"></p>
+      <p class="form-status ds-auth-status" role="status" aria-live="polite"></p>
+      <p class="ds-auth-footer">Ainda não tem uma conta? <a href="cadastro.html">Criar conta</a></p>
     </main>
   </body>
 </html>

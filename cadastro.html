@@ -2,24 +2,26 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#f5ead8">
-    <title>DS - Criar conta</title>
+    <meta name="description" content="Crie sua conta no DS App e execute tarefas por comando.">
+    <title>DS App — Criar conta</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
     <script type="module" src="firebase-auth.js"></script>
   </head>
-  <body>
-    <main class="auth-screen signup-screen">
-      <header class="auth-identity signup-identity">
-        <img class="auth-logo signup-logo" src="img/logo.png" alt="Logo do DS">
-        <h1 class="auth-title">Criar conta</h1>
+  <body class="ds-auth-body">
+    <main class="ds-auth-page ds-signup-page">
+      <header class="ds-auth-heading">
+        <img class="ds-auth-logo" src="img/logo.png" alt="">
+        <h1>Criar conta</h1>
       </header>
 
-      <form class="auth-form signup-fields" id="signup-form">
+      <form class="ds-auth-form ds-signup-form" id="signup-form">
         <div class="auth-field">
           <label for="signup-name">Nome</label>
-          <input id="signup-name" name="name" type="text" placeholder="Seu nome" autocomplete="name" required>
+          <input id="signup-name" name="name" type="text" placeholder="Como podemos chamar você?" autocomplete="name" required>
         </div>
         <div class="auth-field">
           <label for="signup-email">E-mail</label>
@@ -28,27 +30,22 @@
         <div class="auth-field">
           <label for="signup-password">Senha</label>
           <div class="password-entry">
-            <input id="signup-password" name="password" type="password" placeholder="Digite sua senha" autocomplete="new-password" required>
+            <input id="signup-password" name="password" type="password" placeholder="Mínimo de 6 caracteres" autocomplete="new-password" minlength="6" required>
             <button class="password-toggle" type="button" aria-label="Mostrar senha" aria-controls="signup-password" aria-pressed="false">
               <img src="img/eye-login.svg" alt="">
             </button>
           </div>
         </div>
+        <button class="ds-auth-primary" type="submit" form="signup-form">Criar conta</button>
+        <div class="ds-auth-divider" aria-hidden="true"><span></span><small>ou</small><span></span></div>
+        <button class="google-button ds-google-button" type="button">
+          <img src="img/google logo.png" alt="">
+          <span>Cadastrar com Google</span>
+        </button>
       </form>
 
-      <button class="auth-primary signup-submit" type="submit" form="signup-form">Criar conta</button>
-      <div class="auth-divider signup-divider">
-        <span></span>
-        <span class="divider-label">ou</span>
-        <span></span>
-      </div>
-      <button class="google-button signup-google" type="button">
-        <img src="img/google logo.png" alt="">
-        <span>Cadastrar com Google</span>
-      </button>
-
-      <a class="signup-login-link" href="login.html">Já tenho uma conta</a>
-      <p class="form-status" role="status" aria-live="polite"></p>
+      <p class="form-status ds-auth-status" role="status" aria-live="polite"></p>
+      <p class="ds-auth-footer">Já tem uma conta? <a href="login.html">Entrar</a></p>
     </main>
   </body>
 </html>

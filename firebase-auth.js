@@ -1,24 +1,25 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {
   createUserWithEmailAndPassword,
   deleteUser,
   getAdditionalUserInfo,
   getAuth,
   GoogleAuthProvider,
+  onAuthStateChanged,
   sendPasswordResetEmail,
   signOut,
   signInWithEmailAndPassword,
   signInWithPopup,
   updateProfile,
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import { firebaseConfig } from "./firebase-config.js";
+import { app, firebaseConfig } from "./firebase-config.js";
 
 const googleButtons = document.querySelectorAll(".google-button");
 const loginForm = document.querySelector("#login-form");
 const signupForm = document.querySelector("#signup-form");
 const resetForm = document.querySelector("#reset-form");
-const logoutButton = document.querySelector(".logout-action");
+const logoutButtons = document.querySelectorAll(".logout-action");
 const deleteAccountButton = document.querySelector(".delete-account-action");
+const protectedPage = document.querySelector("[data-requires-auth]");
 const status = document.querySelector(".form-status, .account-status");
 const hasFirebaseConfig = Object.values(firebaseConfig).every(
   (value) => value.trim() !== "",
@@ -28,12 +29,37 @@ const hasAuthControls =
   loginForm ||
   signupForm ||
   resetForm ||
-  logoutButton ||
+  logoutButtons.length > 0 ||
   deleteAccountButton;
 const auth =
   hasAuthControls && hasFirebaseConfig
-    ? getAuth(initializeApp(firebaseConfig))
+    ? getAuth(app)
     : null;
+
+if (protectedPage) {
+  protectedPage.hidden = true;
+
+  if (!auth) {
+    protectedPage.hidden = false;
+  } else {
+    onAuthStateChanged(
+      auth,
+      (user) => {
+        if (user) {
+          localStorage.setItem("ds.study.owner", user.uid);
+          window.dispatchEvent(new Event("ds:study-owner-ready"));
+          protectedPage.hidden = false;
+        } else {
+          protectedPage.hidden = false;
+        }
+      },
+      (error) => {
+        console.error("Não foi possível verificar a sessão:", error);
+        protectedPage.hidden = false;
+      },
+    );
+  }
+}
 
 googleButtons.forEach((button) => {
   button.addEventListener("click", async () => {
@@ -49,6 +75,7 @@ googleButtons.forEach((button) => {
       const result = await signInWithPopup(auth, provider);
       const user = result.user;
       const additionalInfo = getAdditionalUserInfo(result);
+      localStorage.setItem("ds.study.owner", user.uid);
 
       if (user.displayName) {
         localStorage.setItem("ds.nickname", user.displayName);
@@ -77,6 +104,7 @@ if (loginForm) {
       const email = loginForm.elements.email.value.trim();
       const password = loginForm.elements.password.value;
       const credential = await signInWithEmailAndPassword(auth, email, password);
+      localStorage.setItem("ds.study.owner", credential.user.uid);
 
       if (credential.user.displayName) {
         localStorage.setItem("ds.nickname", credential.user.displayName);
@@ -106,6 +134,7 @@ if (signupForm) {
       );
 
       await updateProfile(credential.user, { displayName: name });
+      localStorage.setItem("ds.study.owner", credential.user.uid);
       localStorage.setItem("ds.nickname", name);
       window.location.href = "onboarding-idade.html";
     });
@@ -133,13 +162,15 @@ if (resetForm) {
   });
 }
 
-if (logoutButton) {
+logoutButtons.forEach((logoutButton) => {
   logoutButton.addEventListener("click", async () => {
     if (!ensureAuthIsConfigured()) {
       return;
     }
 
-    logoutButton.disabled = true;
+    logoutButtons.forEach((button) => {
+      button.disabled = true;
+    });
     status.textContent = "Saindo da conta...";
 
     try {
@@ -148,10 +179,12 @@ if (logoutButton) {
       window.location.href = "login.html";
     } catch (error) {
       showAuthError(error);
-      logoutButton.disabled = false;
+      logoutButtons.forEach((button) => {
+        button.disabled = false;
+      });
     }
   });
-}
+});
 
 if (deleteAccountButton) {
   deleteAccountButton.addEventListener("click", async () => {
@@ -204,9 +237,15 @@ function ensureAuthIsConfigured() {
 }
 
 function clearLocalAccountData() {
+  const owner = localStorage.getItem("ds.study.owner");
   localStorage.removeItem("ds.nickname");
   localStorage.removeItem("ds.age");
+  localStorage.removeItem("ds.study.owner");
   sessionStorage.removeItem("ds.profilePicture");
+  if (owner) {
+    localStorage.removeItem(`ds.commands.${owner}`);
+    localStorage.removeItem(`ds.commands.${owner}.usage`);
+  }
 }
 
 async function submitAuthForm(form, pendingMessage, action) {

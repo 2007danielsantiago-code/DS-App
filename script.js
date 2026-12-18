@@ -102,17 +102,51 @@ if (ageForm) {
   ageForm.addEventListener("submit", (event) => {
     event.preventDefault();
     localStorage.setItem("ds.age", ageRange.value);
+    window.location.href = "onboarding-area.html";
+  });
+}
+
+const areaForm = document.querySelector("#area-form");
+if (areaForm) {
+  const areaSelect = document.querySelector("#area-select");
+  const areaMenu = document.querySelector("#area-menu");
+
+  if (areaSelect && areaMenu) {
+    areaSelect.addEventListener("click", () => {
+      areaMenu.hidden = !areaMenu.hidden;
+      areaSelect.setAttribute("aria-expanded", String(!areaMenu.hidden));
+    });
+
+    areaMenu.querySelectorAll("button").forEach((option) => {
+      option.addEventListener("click", () => {
+        areaSelect.dataset.value = option.dataset.value;
+        areaSelect.textContent = option.textContent.trim();
+        areaMenu.hidden = true;
+        areaSelect.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  areaForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const selected = areaSelect?.dataset.value || "Tecnologia";
+    localStorage.setItem("ds.research.area", selected);
     window.location.href = "onboarding-nome.html";
   });
 }
 
 const nicknameForm = document.querySelector("#nickname-form");
 if (nicknameForm) {
+  const nicknameInput = nicknameForm.elements.nickname;
+  const nicknameCount = document.querySelector("#nickname-count");
+  nicknameInput?.addEventListener("input", () => {
+    if (nicknameCount) nicknameCount.textContent = `${nicknameInput.value.length}/20`;
+  });
   nicknameForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const nickname = nicknameForm.elements.nickname.value.trim();
     localStorage.setItem("ds.nickname", nickname);
-    window.location.href = "onboarding-foto.html";
+    window.location.href = "principal.html";
   });
 }
 
@@ -184,13 +218,294 @@ if (skipProfile) {
 
 const homeGreeting = document.querySelector("#home-greeting");
 if (homeGreeting) {
-  const nickname = localStorage.getItem("ds.nickname") || "Daniel";
-  homeGreeting.textContent = `Olá ${nickname}`;
+  const nickname = localStorage.getItem("ds.nickname") || "estudante";
+  homeGreeting.textContent = `Olá, ${nickname}.`;
+  const profileGreeting = document.querySelector("#profile-greeting");
+  if (profileGreeting) {
+    profileGreeting.textContent = nickname;
+  }
 
   const savedPicture = sessionStorage.getItem("ds.profilePicture");
   if (savedPicture) {
     const profileImage = document.querySelector("#home-profile-picture");
-    profileImage.src = savedPicture;
-    profileImage.classList.add("user-profile-picture");
+    if (profileImage) {
+      profileImage.src = savedPicture;
+      profileImage.classList.add("user-profile-picture");
+    }
+    document.querySelectorAll(".study-profile-picture img").forEach((image) => {
+      image.src = savedPicture;
+    });
   }
+}
+
+const profileFullName = document.querySelector("#ds-profile-fullname");
+if (profileFullName) {
+  const nickname = localStorage.getItem("ds.nickname") || "Usuário";
+  const age = localStorage.getItem("ds.age") || "25";
+  const area = localStorage.getItem("ds.research.area") || "Tecnologia";
+  profileFullName.textContent = nickname;
+  document.querySelector("#ds-profile-age").textContent = age;
+  document.querySelector("#ds-profile-area").textContent = area;
+  const profileAreaIcon = document.querySelector("#ds-profile-area-icon");
+  const areaIcons = {
+    Tecnologia: "img/logo.png",
+    Saúde: "img/termometro.png",
+    Educação: "img/livro.png",
+    Finanças: "img/casa.png",
+    Marketing: "img/lupa.png",
+    Direito: "img/arquivos.png",
+    Vendas: "img/casa.png",
+    Agronegócio: "img/alfinete2.png",
+    Moda: "img/modelo.png",
+    Ciência: "img/livro.png",
+    Varejo: "img/casa.png",
+    Esportes: "img/termometro.png",
+    Industrial: "img/engrenagem.png",
+  };
+  if (profileAreaIcon) profileAreaIcon.src = areaIcons[area] || "img/casa.png";
+  document.querySelector("#ds-profile-email").value =
+    localStorage.getItem("ds.profileEmail") || "";
+  document.querySelector("#ds-profile-home")?.addEventListener("click", () => {
+    window.location.href = "principal.html";
+  });
+  document.querySelector("#ds-profile-password")?.addEventListener("click", () => {
+    window.location.href = "redefinir-senha.html";
+  });
+  document.querySelector("#ds-profile-invite")?.addEventListener("click", () => {
+    if (navigator.share) {
+      navigator.share({ title: "DS App", url: window.location.origin });
+    }
+  });
+  document.querySelector("#ds-profile-add-account")?.addEventListener("click", () => {
+    window.location.href = "cadastro.html";
+  });
+  document.querySelector("#ds-profile-add-plan")?.addEventListener("click", () => {
+    window.location.href = "cadastro.html";
+  });
+  document.querySelector(".ds-profile-eye")?.addEventListener("click", (event) => {
+    const input = event.currentTarget.closest("span")?.querySelector("input");
+    if (!input) return;
+    input.type = input.type === "password" ? "text" : "password";
+  });
+  document.querySelector(".ds-profile-mail")?.addEventListener("click", () => {
+    window.location.href = "redefinir-senha.html";
+  });
+}
+
+const accountStatus = document.querySelector(".app-status");
+const updateAgentStatus = (message) => {
+  if (accountStatus) {
+    accountStatus.textContent = message;
+  }
+};
+
+const checkinQuestions = [
+  {
+    key: "focus",
+    question: "O que você gostaria de organizar primeiro?",
+    options: [
+      "Meu dinheiro",
+      "Minha independência",
+      "Um objetivo importante",
+      "Ainda estou descobrindo",
+    ],
+  },
+  {
+    key: "stage",
+    question: "Como está esse aspecto da sua vida hoje?",
+    options: [
+      "Estou começando a pensar nisso",
+      "Já dei alguns primeiros passos",
+      "Quero ajustar o que já faço",
+      "Prefiro explicar aos poucos",
+    ],
+  },
+  {
+    key: "pace",
+    question: "Que ritmo parece bom para você agora?",
+    options: [
+      "Um passo pequeno de cada vez",
+      "Um plano leve para as próximas semanas",
+      "Quero entender melhor antes de decidir",
+      "Ainda não sei — vamos conversar",
+    ],
+  },
+];
+
+const checkinCard = document.querySelector("#checkin-card");
+const checkinComplete = document.querySelector("#checkin-complete");
+const checkinQuestion = document.querySelector("#checkin-question");
+const checkinOptions = document.querySelector("#checkin-options");
+const checkinCount = document.querySelector("#checkin-count");
+const checkinProgress = document.querySelector("#checkin-progress");
+const checkinCustomForm = document.querySelector("#checkin-custom-form");
+const checkinCustomAnswer = document.querySelector("#checkin-custom-answer");
+const journeyEmpty = document.querySelector("#journey-empty");
+const journeySummary = document.querySelector("#journey-summary");
+const startCheckinButton = document.querySelector("#start-checkin");
+let currentCheckinStep = 0;
+let checkinAnswers = [];
+let savedCheckin = null;
+
+try {
+  const storedCheckin = JSON.parse(localStorage.getItem("ds.lifeCheckin") || "null");
+  if (
+    storedCheckin &&
+    Array.isArray(storedCheckin.answers) &&
+    storedCheckin.answers.length === checkinQuestions.length &&
+    storedCheckin.answers.every((answer) => typeof answer === "string")
+  ) {
+    savedCheckin = storedCheckin;
+  }
+} catch (error) {
+  console.error("Não foi possível ler o check-in salvo:", error);
+}
+
+const renderJourney = (checkin) => {
+  if (!checkin || !Array.isArray(checkin.answers)) return;
+
+  const journeyFocus = document.querySelector("#journey-focus");
+  const journeyStage = document.querySelector("#journey-stage");
+  if (!journeyFocus || !journeyStage || !journeyEmpty || !journeySummary) return;
+
+  const [focus, stage, pace] = checkin.answers;
+  journeyFocus.textContent = focus || "";
+  journeyStage.textContent = stage
+    ? `Hoje: ${stage.toLowerCase()}. Seu ritmo: ${(pace || "").toLowerCase()}.`
+    : "";
+  journeyEmpty.hidden = true;
+  journeySummary.hidden = false;
+};
+
+const renderCheckinQuestion = () => {
+  const item = checkinQuestions[currentCheckinStep];
+  if (!item) return;
+
+  checkinCount.textContent = `CONVERSA INICIAL · ${currentCheckinStep + 1} DE ${checkinQuestions.length}`;
+  checkinProgress.style.width = `${((currentCheckinStep + 1) / checkinQuestions.length) * 100}%`;
+  checkinQuestion.textContent = item.question;
+  checkinOptions.replaceChildren();
+
+  item.options.forEach((option) => {
+    const button = document.createElement("button");
+    button.className = "checkin-option";
+    button.type = "button";
+    button.textContent = option;
+    button.addEventListener("click", () => saveCheckinAnswer(option));
+    checkinOptions.appendChild(button);
+  });
+};
+
+const finishCheckin = () => {
+  const completeCheckin = {
+    answers: checkinAnswers,
+    updatedAt: new Date().toISOString(),
+  };
+  savedCheckin = completeCheckin;
+
+  try {
+    localStorage.setItem("ds.lifeCheckin", JSON.stringify(completeCheckin));
+  } catch (error) {
+    console.error("Não foi possível salvar o check-in neste dispositivo:", error);
+    updateAgentStatus("Não consegui salvar neste dispositivo, mas podemos continuar conversando.");
+  }
+
+  checkinCard.hidden = true;
+  checkinComplete.hidden = false;
+  document.querySelector("#checkin-summary").textContent =
+    `Vamos começar por ${checkinAnswers[0].toLowerCase()}, respeitando o ritmo que funciona para você.`;
+  renderJourney(completeCheckin);
+};
+
+function saveCheckinAnswer(answer) {
+  checkinAnswers[currentCheckinStep] = answer;
+  checkinCustomAnswer.value = "";
+  currentCheckinStep += 1;
+
+  if (currentCheckinStep >= checkinQuestions.length) {
+    finishCheckin();
+    return;
+  }
+
+  renderCheckinQuestion();
+}
+
+const openCheckin = () => {
+  currentCheckinStep = 0;
+  checkinAnswers = [];
+  checkinComplete.hidden = true;
+  checkinCard.hidden = false;
+  renderCheckinQuestion();
+  checkinCard.scrollIntoView({
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth",
+    block: "center",
+  });
+  checkinQuestion.focus({ preventScroll: true });
+};
+
+startCheckinButton?.addEventListener("click", openCheckin);
+document.querySelector("#restart-checkin")?.addEventListener("click", openCheckin);
+document.querySelector("#profile-edit-checkin")?.addEventListener("click", () => {
+  document.querySelector('[data-view="overview"]')?.click();
+  openCheckin();
+});
+document.querySelector("#close-checkin")?.addEventListener("click", () => {
+  checkinCard.hidden = true;
+  if (savedCheckin) checkinComplete.hidden = false;
+});
+
+checkinCustomForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const answer = checkinCustomAnswer.value.trim();
+  if (!answer) {
+    checkinCustomAnswer.focus();
+    return;
+  }
+
+  saveCheckinAnswer(answer);
+});
+
+const checkinSummary = document.querySelector("#checkin-summary");
+if (savedCheckin && checkinComplete && checkinSummary) {
+  renderJourney(savedCheckin);
+  checkinComplete.hidden = false;
+  checkinSummary.textContent =
+    `Seu ponto de partida é ${savedCheckin.answers[0].toLowerCase()}. Podemos rever isso sempre que quiser.`;
+}
+
+const appViews = document.querySelectorAll("[data-panel]");
+if (appViews.length) {
+  const viewButtons = document.querySelectorAll("[data-view]");
+  const showView = (viewName) => {
+    appViews.forEach((view) => {
+      view.hidden = view.dataset.panel !== viewName;
+    });
+
+    window.requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    viewButtons.forEach((button) => {
+      const isActive = button.dataset.view === viewName;
+      button.classList.toggle("is-active", isActive);
+      if (isActive) {
+        button.setAttribute("aria-current", "page");
+      } else {
+        button.removeAttribute("aria-current");
+      }
+    });
+  };
+
+  window.dsShowView = showView;
+
+  viewButtons.forEach((button) => {
+    button.addEventListener("click", () => showView(button.dataset.view));
+  });
+
+  document.querySelectorAll("[data-open-view]").forEach((button) => {
+    button.addEventListener("click", () => showView(button.dataset.openView));
+  });
+
 }

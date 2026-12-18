@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5ead8">
+    <title>DS - Sua área de atuação</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="flow-screen ds-onboarding area-screen">
+      <img class="flow-logo" src="img/logo.png" alt="Logo do DS">
+      <p class="ds-flow-step">ETAPA 2 DE 3</p>
+      <h1 class="flow-title">Qual sua área de<br>atuação?</h1>
+
+      <form id="area-form">
+        <button class="area-select" id="area-select" type="button" data-value="Tecnologia" aria-haspopup="listbox" aria-expanded="false">
+          Selecionar
+        </button>
+        <div class="area-menu" id="area-menu" role="listbox" hidden>
+          <button type="button" role="option" data-value="Tecnologia">Tecnologia</button>
+          <button type="button" role="option" data-value="Marketing">Marketing</button>
+          <button type="button" role="option" data-value="Finanças">Finanças</button>
+          <button type="button" role="option" data-value="Agronegócio">Agronegócio</button>
+          <button type="button" role="option" data-value="Moda">Moda</button>
+          <button type="button" role="option" data-value="Ciência">Ciência</button>
+          <button type="button" role="option" data-value="Varejo">Varejo</button>
+          <button type="button" role="option" data-value="Esportes">Esportes</button>
+          <button type="button" role="option" data-value="Industrial">Industrial</button>
+          <button type="button" role="option" data-value="Saúde">Saúde</button>
+          <button type="button" role="option" data-value="Educação">Educação</button>
+        </div>
+        <button class="flow-primary" type="submit">Próximo</button>
+      </form>
+    </main>
+  </body>
+</html>
